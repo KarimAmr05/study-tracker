@@ -1,8 +1,4 @@
-import {
-  computed,
-  inject
-} from '@angular/core';
-
+import { computed, inject } from '@angular/core';
 import {
   patchState,
   signalStore,
@@ -11,54 +7,31 @@ import {
   withMethods,
   withState
 } from '@ngrx/signals';
+import { firstValueFrom } from 'rxjs';
 
-import {
-  catchError,
-  of,
-  tap
-} from 'rxjs';
+import { Task } from '../models/task.model';
+import { TaskService } from '../services/task.service';
 
-import {
-  Task
-} from '../models/task.model';
+const STORAGE_KEY = 'study-tracker-tasks';
 
-import {
-  TaskService
-} from '../services/task.service';
-
+type TaskFilter = 'all' | 'pending' | 'completed';
 
 interface TaskState {
-
   tasks: Task[];
-
   loading: boolean;
-
   error: string | null;
-
-  filter: 'all' | 'pending' | 'completed';
-
+  filter: TaskFilter;
 }
 
-
 const initialState: TaskState = {
-
   tasks: [],
-
   loading: false,
-
   error: null,
-
   filter: 'all'
-
 };
 
-
 export const TaskStore = signalStore(
-
-  {
-    providedIn: 'root'
-  },
-
+  { providedIn: 'root' },
 
   // =========================
   // STATE
@@ -66,216 +39,230 @@ export const TaskStore = signalStore(
 
   withState(initialState),
 
-
   // =========================
-  // COMPUTED SIGNALS
+  // COMPUTED STATE
   // =========================
 
-  withComputed(({ tasks, filter }) => ({
+  withComputed(store => ({
 
-    completedTasks: computed(() =>
-      tasks().filter(task => task.completed)
+    completedCount: computed(
+      () =>
+        store.tasks().filter(task => task.completed).length
     ),
 
-
-    pendingTasks: computed(() =>
-      tasks().filter(task => !task.completed)
+    pendingCount: computed(
+      () =>
+        store.tasks().filter(task => !task.completed).length
     ),
-
-
-    completedCount: computed(() =>
-      tasks().filter(task => task.completed).length
-    ),
-
-
-    pendingCount: computed(() =>
-      tasks().filter(task => !task.completed).length
-    ),
-
 
     progressPercentage: computed(() => {
 
-      const total = tasks().length;
+      const total = store.tasks().length;
 
       if (total === 0) {
         return 0;
       }
 
       const completed =
-        tasks().filter(task => task.completed).length;
+        store.tasks().filter(task => task.completed).length;
 
-      return Math.round(
-        (completed / total) * 100
-      );
-
+      return Math.round((completed / total) * 100);
     }),
-
 
     filteredTasks: computed(() => {
 
-      const currentFilter = filter();
+      const tasks = store.tasks();
+      const filter = store.filter();
 
-      if (currentFilter === 'completed') {
+      switch (filter) {
 
-        return tasks().filter(
-          task => task.completed
-        );
+        case 'completed':
+          return tasks.filter(task => task.completed);
 
+        case 'pending':
+          return tasks.filter(task => !task.completed);
+
+        default:
+          return tasks;
       }
-
-      if (currentFilter === 'pending') {
-
-        return tasks().filter(
-          task => !task.completed
-        );
-
-      }
-
-      return tasks();
-
     })
 
   })),
-
 
   // =========================
   // METHODS
   // =========================
 
-  withMethods(
-    (
-      store,
-      taskService = inject(TaskService)
-    ) => ({
+  withMethods((store, taskService = inject(TaskService)) => ({
 
-      loadTasks(): void {
+    async loadTasks(): Promise<void> {
+
+      patchState(store, {
+        loading: true,
+        error: null
+      });
+
+      try {
+
+        const savedTasks = localStorage.getItem(STORAGE_KEY);
+
+        // If tasks were previously saved,
+        // use them instead of calling the API.
+        if (savedTasks) {
+
+          const tasks: Task[] = JSON.parse(savedTasks);
+
+          patchState(store, {
+            tasks,
+            loading: false
+          });
+
+          return;
+        }
+
+        // Otherwise load initial tasks from the API.
+        const tasks = await firstValueFrom(
+          taskService.getTasks()
+        );
 
         patchState(store, {
-
-          loading: true,
-
-          error: null
-
+          tasks,
+          loading: false
         });
 
+        this.saveTasks(tasks);
 
-        taskService
-          .getTasks()
-
-          .pipe(
-
-            tap(tasks => {
-
-              patchState(store, {
-
-                tasks,
-
-                loading: false
-
-              });
-
-            }),
-
-            catchError(() => {
-
-              patchState(store, {
-
-                loading: false,
-
-                error:
-                  'Unable to load study tasks.'
-
-              });
-
-              return of([]);
-
-            })
-
-          )
-
-          .subscribe();
-
-      },
-
-
-      addTask(task: Task): void {
-
-        patchState(store, state => ({
-
-          tasks: [
-
-            task,
-
-            ...state.tasks
-
-          ]
-
-        }));
-
-      },
-
-
-      completeTask(id: number): void {
-
-        patchState(store, state => ({
-
-          tasks: state.tasks.map(task =>
-
-            task.id === id
-
-              ? {
-                  ...task,
-                  completed: true
-                }
-
-              : task
-
-          )
-
-        }));
-
-      },
-
-
-      setFilter(
-        filter: 'all' | 'pending' | 'completed'
-      ): void {
+      } catch {
 
         patchState(store, {
-
-          filter
-
-        });
-
-      },
-
-
-      clearError(): void {
-
-        patchState(store, {
-
-          error: null
-
+          loading: false,
+          error: 'Unable to load study tasks.'
         });
 
       }
+    },
 
-    })
-  ),
 
+    // =========================
+    // ADD TASK
+    // =========================
+
+    addTask(task: Task): void {
+
+      const tasks = [
+        ...store.tasks(),
+        task
+      ];
+
+      patchState(store, {
+        tasks
+      });
+
+      this.saveTasks(tasks);
+    },
+
+
+// =========================
+// COMPLETE TASK
+// =========================
+
+completeTask(id: number): void {
+
+  const tasks = store.tasks().map(task =>
+    task.id === id
+      ? {
+          ...task,
+          completed: true
+        }
+      : task
+  );
+
+  patchState(store, {
+    tasks
+  });
+
+  this.saveTasks(tasks);
+},
+
+
+// =========================
+// TOGGLE TASK
+// =========================
+
+toggleTask(id: number): void {
+
+  const tasks = store.tasks().map(task =>
+    task.id === id
+      ? {
+          ...task,
+          completed: !task.completed
+        }
+      : task
+  );
+
+  patchState(store, {
+    tasks
+  });
+
+  this.saveTasks(tasks);
+},
+
+
+    // =========================
+    // DELETE TASK
+    // =========================
+
+    deleteTask(id: number): void {
+
+      const tasks = store.tasks().filter(
+        task => task.id !== id
+      );
+
+      patchState(store, {
+        tasks
+      });
+
+      this.saveTasks(tasks);
+    },
+
+
+    // =========================
+    // FILTER
+    // =========================
+
+    setFilter(filter: TaskFilter): void {
+
+      patchState(store, {
+        filter
+      });
+
+    },
+
+
+    // =========================
+    // SAVE
+    // =========================
+
+    saveTasks(tasks: Task[]): void {
+
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(tasks)
+      );
+
+    }
+
+  })),
 
   // =========================
-  // STORE LIFECYCLE
+  // INITIALIZATION
   // =========================
 
   withHooks({
-
     onInit(store) {
 
       store.loadTasks();
 
     }
-
   })
-
 );

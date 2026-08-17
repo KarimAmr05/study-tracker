@@ -1,14 +1,21 @@
-import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 
 import { Task } from '../models/task.model';
 
-interface ApiTask {
+interface DummyTodo {
   id: number;
-  title: string;
+  todo: string;
   completed: boolean;
   userId: number;
+}
+
+interface DummyTodoResponse {
+  todos: DummyTodo[];
+  total: number;
+  skip: number;
+  limit: number;
 }
 
 @Injectable({
@@ -19,35 +26,24 @@ export class TaskService {
   private readonly http = inject(HttpClient);
 
   private readonly apiUrl =
-    'https://jsonplaceholder.typicode.com/todos';
-
+    'https://dummyjson.com/todos?limit=8';
 
   getTasks(): Observable<Task[]> {
 
     return this.http
-      .get<ApiTask[]>(`${this.apiUrl}?_limit=8`)
+      .get<DummyTodoResponse>(this.apiUrl)
       .pipe(
-
-        map(tasks =>
-          tasks.map(task => ({
-
-            id: task.id,
-
-            title: task.title,
-
+        map(response =>
+          response.todos.map(todo => ({
+            id: todo.id,
+            title: todo.todo,
             subject: 'General Study',
-
             priority: 'Medium' as const,
-
-            completed: task.completed,
-
+            completed: todo.completed,
             createdAt: new Date().toISOString()
-
           }))
         )
-
       );
 
   }
-
 }
