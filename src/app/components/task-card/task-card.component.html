@@ -1,0 +1,52 @@
+<article
+  class="task-card"
+  [class.task-card--completed]="task.completed">
+
+  <div class="task-card__content">
+
+    <h3>
+      {{ task.title | titlecase }}
+    </h3>
+
+    <p>
+      Subject:
+      <strong>{{ task.subject }}</strong>
+    </p>
+
+    <p>
+      Priority:
+      <strong>{{ task.priority }}</strong>
+    </p>
+
+    <p class="date">
+      Created:
+      {{ task.createdAt | date:'mediumDate' }}
+    </p>
+
+    <p>
+      Status:
+
+      @if (task.completed) {
+        <span class="completed">
+          Completed ✓
+        </span>
+      } @else {
+        <span class="pending">
+          Pending
+        </span>
+      }
+
+    </p>
+
+  </div>
+
+  <button
+    type="button"
+    [disabled]="task.completed"
+    (click)="completeTask()">
+
+    {{ task.completed ? 'Completed' : 'Complete' }}
+
+  </button>
+
+</article>

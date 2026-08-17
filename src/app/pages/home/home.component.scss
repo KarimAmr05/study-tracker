@@ -1,0 +1,631 @@
+.home {
+  padding-bottom: 4rem;
+}
+
+/* =========================
+   HERO
+   ========================= */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 4rem;
+  align-items: center;
+
+  padding: 4rem 0 5rem;
+}
+
+.hero__content {
+  max-width: 650px;
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 0.5rem 0.9rem;
+
+  border-radius: 999px;
+
+  background: #eee;
+  color: #555;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  margin: 0;
+
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+
+  line-height: 1.05;
+
+  letter-spacing: -0.05em;
+}
+
+.hero h1 span {
+  display: block;
+  color: #555;
+}
+
+.hero p {
+  max-width: 580px;
+
+  margin: 1.5rem 0 2rem;
+
+  color: #666;
+
+  font-size: 1.1rem;
+
+  line-height: 1.7;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 0.75rem;
+}
+
+
+/* =========================
+   BUTTONS
+   ========================= */
+
+.button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 0.5rem;
+
+  padding: 0.85rem 1.25rem;
+
+  border-radius: 7px;
+
+  text-decoration: none;
+
+  font-weight: 600;
+
+  transition: 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button--primary {
+  background: #222;
+  color: white;
+}
+
+.button--secondary {
+  background: white;
+  color: #222;
+
+  border: 1px solid #ddd;
+}
+
+.button--light {
+  background: white;
+  color: #222;
+}
+
+
+/* =========================
+   HERO DASHBOARD
+   ========================= */
+
+.hero__visual {
+  display: flex;
+  justify-content: center;
+}
+
+.dashboard-card {
+  width: 100%;
+  max-width: 420px;
+
+  padding: 1.5rem;
+
+  background: white;
+
+  border: 1px solid #e5e5e5;
+
+  border-radius: 16px;
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.08);
+
+  transform: rotate(1deg);
+}
+
+.dashboard-card__header {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: flex-start;
+
+  margin-bottom: 2rem;
+}
+
+.dashboard-card__header small {
+  color: #888;
+}
+
+.dashboard-card__header h3 {
+  margin: 0.3rem 0 0;
+
+  font-size: 1.3rem;
+}
+
+.dashboard-card__icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 10px;
+
+  background: #f0f0f0;
+
+  font-size: 1.3rem;
+}
+
+
+/* =========================
+   PROGRESS
+   ========================= */
+
+.progress {
+  margin-bottom: 1.5rem;
+}
+
+.progress__top {
+  display: flex;
+
+  justify-content: space-between;
+
+  margin-bottom: 0.5rem;
+
+  font-size: 0.85rem;
+
+  color: #777;
+}
+
+.progress__top strong {
+  color: #222;
+}
+
+.progress__bar {
+  height: 8px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background: #eee;
+}
+
+.progress__fill {
+  width: 75%;
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: #222;
+}
+
+.progress__fill--blue {
+  width: 68%;
+}
+
+
+/* =========================
+   MINI TASKS
+   ========================= */
+
+.mini-tasks {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 0.7rem;
+}
+
+.mini-task {
+  display: flex;
+
+  align-items: center;
+
+  gap: 0.75rem;
+
+  padding: 0.7rem;
+
+  border-radius: 7px;
+
+  background: #f7f7f7;
+
+  font-size: 0.9rem;
+}
+
+.mini-task span {
+  font-size: 1rem;
+}
+
+.mini-task--done {
+  color: #777;
+
+  text-decoration: line-through;
+}
+
+
+/* =========================
+   STATS
+   ========================= */
+
+.stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 1rem;
+
+  margin-bottom: 5rem;
+}
+
+.stat-card {
+  display: flex;
+
+  align-items: center;
+
+  gap: 1rem;
+
+  padding: 1.25rem;
+
+  background: white;
+
+  border: 1px solid #e5e5e5;
+
+  border-radius: 10px;
+}
+
+.stat-card__icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 45px;
+  height: 45px;
+
+  border-radius: 9px;
+
+  background: #f1f1f1;
+
+  font-size: 1.3rem;
+}
+
+.stat-card strong {
+  display: block;
+
+  font-size: 1.4rem;
+}
+
+.stat-card span {
+  display: block;
+
+  margin-top: 0.2rem;
+
+  color: #777;
+
+  font-size: 0.8rem;
+}
+
+
+/* =========================
+   SECTION HEADINGS
+   ========================= */
+
+.section-heading {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: flex-end;
+
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.12em;
+
+  color: #777;
+}
+
+.section-heading h2 {
+  margin: 0.5rem 0;
+
+  font-size: 2rem;
+
+  letter-spacing: -0.03em;
+}
+
+.section-heading p {
+  margin: 0;
+
+  color: #777;
+}
+
+.section-heading--center {
+  display: block;
+
+  text-align: center;
+
+  max-width: 650px;
+
+  margin: 0 auto 2.5rem;
+}
+
+.text-link {
+  color: #222;
+
+  text-decoration: none;
+
+  font-weight: 600;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================
+   FOCUS
+   ========================= */
+
+.focus {
+  margin-bottom: 6rem;
+}
+
+.focus-card {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 2rem;
+
+  padding: 1.75rem;
+
+  background: white;
+
+  border: 1px solid #e5e5e5;
+
+  border-radius: 12px;
+}
+
+.focus-card__main {
+  display: flex;
+
+  align-items: center;
+
+  gap: 1.25rem;
+}
+
+.focus-card__icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 60px;
+  height: 60px;
+
+  border-radius: 12px;
+
+  background: #eee;
+
+  font-size: 1.8rem;
+}
+
+.focus-card__label {
+  font-size: 0.7rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.1em;
+
+  color: #888;
+}
+
+.focus-card h3 {
+  margin: 0.3rem 0;
+
+  font-size: 1.2rem;
+}
+
+.focus-card p {
+  margin: 0;
+
+  color: #777;
+}
+
+.focus-card__progress {
+  width: 250px;
+}
+
+
+/* =========================
+   HOW IT WORKS
+   ========================= */
+
+.how-it-works {
+  margin-bottom: 6rem;
+}
+
+.tips {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 1rem;
+}
+
+.tip-card {
+  padding: 1.5rem;
+
+  background: white;
+
+  border: 1px solid #e5e5e5;
+
+  border-radius: 10px;
+}
+
+.tip-card__icon {
+  font-size: 2rem;
+
+  margin-bottom: 1rem;
+}
+
+.tip-card h3 {
+  margin: 0 0 0.5rem;
+}
+
+.tip-card p {
+  margin: 0;
+
+  color: #777;
+
+  line-height: 1.6;
+}
+
+
+/* =========================
+   CTA
+   ========================= */
+
+.cta {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 2rem;
+
+  padding: 2.5rem;
+
+  border-radius: 14px;
+
+  background: #222;
+
+  color: white;
+}
+
+.cta > div {
+  max-width: 600px;
+}
+
+.cta span {
+  font-size: 0.7rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.12em;
+
+  color: #aaa;
+}
+
+.cta h2 {
+  margin: 0.5rem 0;
+
+  font-size: 2rem;
+}
+
+.cta p {
+  margin: 0;
+
+  color: #bbb;
+}
+
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 800px) {
+
+  .hero {
+    grid-template-columns: 1fr;
+
+    padding-top: 2rem;
+  }
+
+  .hero__visual {
+    order: -1;
+  }
+
+  .stats {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+  .focus-card {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .focus-card__progress {
+    width: 100%;
+  }
+
+  .tips {
+    grid-template-columns: 1fr;
+  }
+
+  .cta {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+}
+
+
+@media (max-width: 500px) {
+
+  .hero h1 {
+    font-size: 2.7rem;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .text-link {
+    display: inline-block;
+
+    margin-top: 1rem;
+  }
+
+  .focus-card__main {
+    align-items: flex-start;
+  }
+
+}

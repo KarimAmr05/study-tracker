@@ -1,0 +1,394 @@
+.add-page {
+  padding-bottom: 5rem;
+}
+
+
+/* =========================
+   HEADER
+   ========================= */
+
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.back-link {
+  display: inline-block;
+
+  margin-bottom: 1.5rem;
+
+  color: #777;
+
+  text-decoration: none;
+
+  font-size: 0.9rem;
+
+  &:hover {
+    color: #222;
+  }
+}
+
+.eyebrow {
+  display: block;
+
+  font-size: 0.7rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.12em;
+
+  color: #777;
+
+  margin-bottom: 0.5rem;
+}
+
+.page-header h1 {
+  margin: 0;
+
+  font-size: 2.5rem;
+
+  letter-spacing: -0.04em;
+}
+
+.page-header p {
+  margin: 0.6rem 0 0;
+
+  color: #777;
+
+  font-size: 1rem;
+}
+
+
+/* =========================
+   CONTENT GRID
+   ========================= */
+
+.content-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    320px;
+
+  gap: 1.5rem;
+
+  align-items: start;
+}
+
+
+/* =========================
+   FORM CARD
+   ========================= */
+
+.form-card {
+  background: white;
+
+  border: 1px solid #e5e5e5;
+
+  border-radius: 12px;
+
+  padding: 2rem;
+}
+
+.form-card__header {
+  display: flex;
+
+  align-items: center;
+
+  gap: 1rem;
+
+  margin-bottom: 2rem;
+
+  padding-bottom: 1.5rem;
+
+  border-bottom: 1px solid #eee;
+}
+
+.form-icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 50px;
+  height: 50px;
+
+  border-radius: 10px;
+
+  background: #f0f0f0;
+
+  font-size: 1.4rem;
+}
+
+.form-card h2 {
+  margin: 0;
+
+  font-size: 1.25rem;
+}
+
+.form-card__header p {
+  margin: 0.25rem 0 0;
+
+  color: #777;
+
+  font-size: 0.85rem;
+}
+
+
+/* =========================
+   FORM
+   ========================= */
+
+.form-group {
+  display: flex;
+
+  flex-direction: column;
+
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  margin-bottom: 0.3rem;
+
+  font-weight: 600;
+}
+
+.field-description {
+  margin-bottom: 0.7rem;
+
+  color: #888;
+
+  font-size: 0.8rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+
+  padding: 0.8rem 0.9rem;
+
+  background: white;
+
+  border: 1px solid #ccc;
+
+  border-radius: 6px;
+
+  font-size: 0.95rem;
+
+  outline: none;
+
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #222;
+}
+
+.form-group input::placeholder {
+  color: #aaa;
+}
+
+.error {
+  margin-top: 0.5rem;
+
+  color: #b00020;
+
+  font-size: 0.8rem;
+}
+
+
+/* =========================
+   ACTIONS
+   ========================= */
+
+.form-actions {
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 0.75rem;
+
+  padding-top: 1rem;
+
+  border-top: 1px solid #eee;
+}
+
+.cancel-button,
+.form-actions button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.75rem 1.1rem;
+
+  border-radius: 6px;
+
+  font-weight: 600;
+
+  text-decoration: none;
+}
+
+.cancel-button {
+  background: white;
+
+  color: #555;
+
+  border: 1px solid #ddd;
+}
+
+.form-actions button {
+  background: #222;
+
+  color: white;
+
+  border: none;
+
+  cursor: pointer;
+}
+
+.form-actions button:disabled {
+  opacity: 0.45;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================
+   TIPS CARD
+   ========================= */
+
+.tips-card {
+  padding: 1.5rem;
+
+  background: #222;
+
+  color: white;
+
+  border-radius: 12px;
+}
+
+.tips-card__icon {
+  font-size: 2rem;
+
+  margin-bottom: 1rem;
+}
+
+.tips-card h2 {
+  margin: 0 0 0.75rem;
+
+  font-size: 1.25rem;
+}
+
+.tips-card > p {
+  margin: 0;
+
+  color: #aaa;
+
+  font-size: 0.9rem;
+
+  line-height: 1.6;
+}
+
+.tips-card ul {
+  list-style: none;
+
+  padding: 0;
+
+  margin: 1.5rem 0;
+}
+
+.tips-card li {
+  display: flex;
+
+  gap: 0.75rem;
+
+  margin-bottom: 1.25rem;
+}
+
+.tips-card li > span {
+  color: #aaa;
+
+  font-weight: 700;
+}
+
+.tips-card li strong {
+  display: block;
+
+  margin-bottom: 0.2rem;
+
+  font-size: 0.9rem;
+}
+
+.tips-card li small {
+  display: block;
+
+  color: #999;
+
+  line-height: 1.5;
+}
+
+.quote {
+  padding-top: 1.25rem;
+
+  border-top: 1px solid #444;
+}
+
+.quote > span {
+  display: block;
+
+  height: 15px;
+
+  color: #777;
+
+  font-size: 2rem;
+
+  line-height: 1;
+}
+
+.quote p {
+  margin: 0;
+
+  color: #aaa;
+
+  font-size: 0.85rem;
+
+  line-height: 1.6;
+
+  font-style: italic;
+}
+
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 800px) {
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+@media (max-width: 500px) {
+
+  .page-header h1 {
+    font-size: 2rem;
+  }
+
+  .form-card {
+    padding: 1.25rem;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cancel-button,
+  .form-actions button {
+    width: 100%;
+  }
+
+}

@@ -1,0 +1,294 @@
+<section class="add-page">
+
+  <!-- PAGE HEADER -->
+
+  <header class="page-header">
+
+    <div>
+
+      <a
+        routerLink="/tasks"
+        class="back-link">
+
+        ← Back to Tasks
+
+      </a>
+
+      <span class="eyebrow">
+        NEW STUDY TASK
+      </span>
+
+      <h1>
+        Add a New Task
+      </h1>
+
+      <p>
+        Turn your next study goal into an actionable task.
+      </p>
+
+    </div>
+
+  </header>
+
+
+  <!-- CONTENT -->
+
+  <div class="content-grid">
+
+
+    <!-- FORM -->
+
+    <section class="form-card">
+
+      <div class="form-card__header">
+
+        <div class="form-icon">
+          ✨
+        </div>
+
+        <div>
+
+          <h2>
+            Task Details
+          </h2>
+
+          <p>
+            Tell us what you want to accomplish.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <form
+        [formGroup]="taskForm"
+        (ngSubmit)="submit()">
+
+
+        <!-- TITLE -->
+
+        <div class="form-group">
+
+          <label for="title">
+            Task Title
+          </label>
+
+          <span class="field-description">
+            Give your task a clear and specific name.
+          </span>
+
+          <input
+            id="title"
+            type="text"
+            formControlName="title"
+            placeholder="e.g. Study Angular Components"
+            autocomplete="off">
+
+
+          @if (
+            taskForm.controls.title.touched &&
+            taskForm.controls.title.hasError('required')
+          ) {
+
+            <small class="error">
+              Please enter a task title.
+            </small>
+
+          }
+
+
+          @if (
+            taskForm.controls.title.touched &&
+            taskForm.controls.title.hasError('minlength')
+          ) {
+
+            <small class="error">
+              The title must contain at least 3 characters.
+            </small>
+
+          }
+
+        </div>
+
+
+        <!-- SUBJECT -->
+
+        <div class="form-group">
+
+          <label for="subject">
+            Subject
+          </label>
+
+          <span class="field-description">
+            What subject does this task belong to?
+          </span>
+
+          <input
+            id="subject"
+            type="text"
+            formControlName="subject"
+            placeholder="e.g. Angular"
+            autocomplete="off">
+
+
+          @if (
+            taskForm.controls.subject.touched &&
+            taskForm.controls.subject.invalid
+          ) {
+
+            <small class="error">
+              Please enter a subject.
+            </small>
+
+          }
+
+        </div>
+
+
+        <!-- PRIORITY -->
+
+        <div class="form-group">
+
+          <label for="priority">
+            Priority
+          </label>
+
+          <span class="field-description">
+            How important is this task?
+          </span>
+
+          <select
+            id="priority"
+            formControlName="priority">
+
+            <option value="Low">
+              Low Priority
+            </option>
+
+            <option value="Medium">
+              Medium Priority
+            </option>
+
+            <option value="High">
+              High Priority
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- BUTTONS -->
+
+        <div class="form-actions">
+
+          <a
+            routerLink="/tasks"
+            class="cancel-button">
+
+            Cancel
+
+          </a>
+
+          <button
+            type="submit"
+            [disabled]="taskForm.invalid">
+
+            ✓ Create Task
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="tips-card">
+
+      <div class="tips-card__icon">
+        💡
+      </div>
+
+      <h2>
+        Make your task effective
+      </h2>
+
+      <p>
+        Good study tasks are specific, achievable,
+        and easy to understand.
+      </p>
+
+
+      <ul>
+
+        <li>
+
+          <span>✓</span>
+
+          <div>
+            <strong>Be specific</strong>
+
+            <small>
+              Instead of "Study Angular",
+              try "Review Angular Components".
+            </small>
+          </div>
+
+        </li>
+
+
+        <li>
+
+          <span>✓</span>
+
+          <div>
+            <strong>Keep it achievable</strong>
+
+            <small>
+              Break large topics into smaller tasks.
+            </small>
+          </div>
+
+        </li>
+
+
+        <li>
+
+          <span>✓</span>
+
+          <div>
+            <strong>Set a priority</strong>
+
+            <small>
+              Focus on the most important tasks first.
+            </small>
+          </div>
+
+        </li>
+
+      </ul>
+
+
+      <div class="quote">
+
+        <span>
+          “
+        </span>
+
+        <p>
+          Success is the sum of small efforts,
+          repeated day in and day out.
+        </p>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+</section>

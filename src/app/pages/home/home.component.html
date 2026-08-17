@@ -1,0 +1,445 @@
+<section class="home">
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero__content">
+
+      <span class="hero__badge">
+        📚 Your personal study companion
+      </span>
+
+      <h1>
+        Study smarter.
+        <span>Achieve more.</span>
+      </h1>
+
+      <p>
+        Organize your study tasks, track your progress,
+        and build better learning habits — all in one place.
+      </p>
+
+      <div class="hero__actions">
+
+        <a
+          routerLink="/tasks"
+          class="button button--primary">
+
+          View My Tasks
+          <span>→</span>
+
+        </a>
+
+        <a
+          routerLink="/add-task"
+          class="button button--secondary">
+
+          + Add New Task
+
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <!-- HERO DASHBOARD -->
+
+    <div class="hero__visual">
+
+      <div class="dashboard-card">
+
+        <div class="dashboard-card__header">
+
+          <div>
+
+            <small>Today's Progress</small>
+
+            <h3>
+              @if (store.progressPercentage() >= 75) {
+                Keep going! 🚀
+              } @else if (store.progressPercentage() >= 40) {
+                You're doing great! 💪
+              } @else {
+                Let's get started! 📚
+              }
+            </h3>
+
+          </div>
+
+          <span class="dashboard-card__icon">
+            📈
+          </span>
+
+        </div>
+
+
+        <div class="progress">
+
+          <div class="progress__top">
+
+            <span>
+              Task completion
+            </span>
+
+            <strong>
+              {{ store.progressPercentage() }}%
+            </strong>
+
+          </div>
+
+
+          <div class="progress__bar">
+
+            <div
+              class="progress__fill"
+              [style.width.%]="store.progressPercentage()">
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- REAL TASKS -->
+
+        <div class="mini-tasks">
+
+          @if (store.loading()) {
+
+            <div class="mini-task">
+              <span>⏳</span>
+              Loading your tasks...
+            </div>
+
+          } @else if (store.tasks().length === 0) {
+
+            <div class="mini-task">
+              <span>📝</span>
+              No tasks yet. Add your first task!
+            </div>
+
+          } @else {
+
+            @for (
+              task of store.tasks().slice(0, 3);
+              track task.id
+            ) {
+
+              <div
+                class="mini-task"
+                [class.mini-task--done]="task.completed">
+
+                <span>
+                  @if (task.completed) {
+                    ✓
+                  } @else {
+                    ○
+                  }
+                </span>
+
+                {{ task.title }}
+
+              </div>
+
+            }
+
+          }
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- STATS -->
+
+  <section class="stats">
+
+    <!-- TOTAL TASKS -->
+
+    <article class="stat-card">
+
+      <div class="stat-card__icon">
+        📚
+      </div>
+
+      <div>
+
+        <strong>
+          {{ store.tasks().length }}
+        </strong>
+
+        <span>
+          Total Tasks
+        </span>
+
+      </div>
+
+    </article>
+
+
+    <!-- PENDING -->
+
+    <article class="stat-card">
+
+      <div class="stat-card__icon">
+        ⏳
+      </div>
+
+      <div>
+
+        <strong>
+          {{ store.pendingCount() }}
+        </strong>
+
+        <span>
+          Pending Tasks
+        </span>
+
+      </div>
+
+    </article>
+
+
+    <!-- COMPLETED -->
+
+    <article class="stat-card">
+
+      <div class="stat-card__icon">
+        ✅
+      </div>
+
+      <div>
+
+        <strong>
+          {{ store.completedCount() }}
+        </strong>
+
+        <span>
+          Completed
+        </span>
+
+      </div>
+
+    </article>
+
+
+    <!-- PROGRESS -->
+
+    <article class="stat-card">
+
+      <div class="stat-card__icon">
+        🎯
+      </div>
+
+      <div>
+
+        <strong>
+          {{ store.progressPercentage() }}%
+        </strong>
+
+        <span>
+          Progress
+        </span>
+
+      </div>
+
+    </article>
+
+  </section>
+
+
+  <!-- TODAY'S FOCUS -->
+
+  <section class="focus">
+
+    <div class="section-heading">
+
+      <div>
+
+        <span class="eyebrow">
+          TODAY'S FOCUS
+        </span>
+
+        <h2>
+          Make today count.
+        </h2>
+
+        <p>
+          A little progress every day adds up to something big.
+        </p>
+
+      </div>
+
+      <a
+        routerLink="/tasks"
+        class="text-link">
+
+        View all tasks →
+
+      </a>
+
+    </div>
+
+
+    <div class="focus-card">
+
+      <div class="focus-card__main">
+
+        <div class="focus-card__icon">
+          🧑‍💻
+        </div>
+
+        <div>
+
+          <span class="focus-card__label">
+            CURRENT SUBJECT
+          </span>
+
+          @if (store.tasks().length > 0) {
+
+            <h3>
+              {{ store.tasks()[0].subject }}
+            </h3>
+
+            <p>
+              Your next study task:
+              {{ store.tasks()[0].title }}
+            </p>
+
+          } @else {
+
+            <h3>
+              Start your study journey
+            </h3>
+
+            <p>
+              Add your first study task to begin tracking
+              your progress.
+
+            </p>
+
+          }
+
+        </div>
+
+      </div>
+
+
+      <div class="focus-card__progress">
+
+        <div class="progress__top">
+
+          <span>
+            Overall progress
+          </span>
+
+          <strong>
+            {{ store.progressPercentage() }}%
+          </strong>
+
+        </div>
+
+
+        <div class="progress__bar">
+
+          <div
+            class="progress__fill progress__fill--blue"
+            [style.width.%]="store.progressPercentage()">
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- HOW IT WORKS -->
+
+  <section class="how-it-works">
+
+    <div class="section-heading section-heading--center">
+
+      <span class="eyebrow">
+        SIMPLE & EFFECTIVE
+      </span>
+
+      <h2>
+        Everything you need to stay on track.
+      </h2>
+
+      <p>
+        Study Tracker helps you turn your study plans
+        into consistent daily progress.
+      </p>
+
+    </div>
+
+
+    <div class="tips">
+
+      @for (tip of studyTips; track tip.title) {
+
+        <article class="tip-card">
+
+          <div class="tip-card__icon">
+            {{ tip.icon }}
+          </div>
+
+          <h3>
+            {{ tip.title }}
+          </h3>
+
+          <p>
+            {{ tip.description }}
+          </p>
+
+        </article>
+
+      }
+
+    </div>
+
+  </section>
+
+
+  <!-- CTA -->
+
+  <section class="cta">
+
+    <div>
+
+      <span>
+        READY TO GET STARTED?
+      </span>
+
+      <h2>
+        Turn your plans into progress.
+      </h2>
+
+      <p>
+        Add your next study task and start making progress today.
+      </p>
+
+    </div>
+
+    <a
+      routerLink="/add-task"
+      class="button button--light">
+
+      Add a Study Task
+      <span>→</span>
+
+    </a>
+
+  </section>
+
+</section>

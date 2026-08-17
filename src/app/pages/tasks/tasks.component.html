@@ -1,0 +1,370 @@
+<section class="tasks-page">
+
+  <!-- HEADER -->
+
+  <header class="page-header">
+
+    <div>
+
+      <span class="eyebrow">
+        STUDY DASHBOARD
+      </span>
+
+      <h1>
+        My Study Tasks
+      </h1>
+
+      <p>
+        Stay organized, complete your goals,
+        and keep moving forward.
+      </p>
+
+    </div>
+
+
+    <div class="header-actions">
+
+      <button
+        type="button"
+        class="refresh-button"
+        (click)="refresh()">
+
+        ↻ Refresh
+
+      </button>
+
+
+      <a
+        routerLink="/add-task"
+        class="add-button">
+
+        + Add Task
+
+      </a>
+
+    </div>
+
+  </header>
+
+
+  <!-- STATISTICS -->
+
+  <section class="stats">
+
+    <article class="stat">
+
+      <div class="stat__icon">
+        📚
+      </div>
+
+      <div>
+
+        <strong>
+          {{ store.tasks().length }}
+        </strong>
+
+        <span>
+          Total Tasks
+        </span>
+
+      </div>
+
+    </article>
+
+
+    <article class="stat">
+
+      <div class="stat__icon">
+        ⏳
+      </div>
+
+      <div>
+
+        <strong>
+          {{ store.pendingCount() }}
+        </strong>
+
+        <span>
+          Pending
+        </span>
+
+      </div>
+
+    </article>
+
+
+    <article class="stat">
+
+      <div class="stat__icon">
+        ✅
+      </div>
+
+      <div>
+
+        <strong>
+          {{ store.completedCount() }}
+        </strong>
+
+        <span>
+          Completed
+        </span>
+
+      </div>
+
+    </article>
+
+
+    <article class="stat">
+
+      <div class="stat__icon">
+        🎯
+      </div>
+
+      <div>
+
+        <strong>
+          {{ store.progressPercentage() }}%
+        </strong>
+
+        <span>
+          Progress
+        </span>
+
+      </div>
+
+    </article>
+
+  </section>
+
+
+  <!-- PROGRESS -->
+
+  <section class="progress-card">
+
+    <div class="progress-card__header">
+
+      <div>
+
+        <span class="eyebrow">
+          YOUR PROGRESS
+        </span>
+
+        <h2>
+          Keep up the momentum 🚀
+        </h2>
+
+      </div>
+
+      <strong>
+        {{ store.progressPercentage() }}%
+      </strong>
+
+    </div>
+
+
+    <div class="progress-bar">
+
+      <div
+        class="progress-bar__fill"
+        [style.width.%]="store.progressPercentage()">
+      </div>
+
+    </div>
+
+
+    <p>
+
+      You've completed
+
+      <strong>
+        {{ store.completedCount() }}
+      </strong>
+
+      out of
+
+      <strong>
+        {{ store.tasks().length }}
+      </strong>
+
+      study tasks.
+
+    </p>
+
+  </section>
+
+
+  <!-- TASKS -->
+
+  <section class="task-section">
+
+    <div class="task-section__header">
+
+      <div>
+
+        <h2>
+          Your Tasks
+        </h2>
+
+        <p>
+          Manage your current study goals.
+        </p>
+
+      </div>
+
+
+      <!-- FILTERS -->
+
+      <div class="filters">
+
+        <button
+          type="button"
+          [class.active]="store.filter() === 'all'"
+          (click)="setFilter('all')">
+
+          All
+
+        </button>
+
+
+        <button
+          type="button"
+          [class.active]="store.filter() === 'pending'"
+          (click)="setFilter('pending')">
+
+          Pending
+
+        </button>
+
+
+        <button
+          type="button"
+          [class.active]="store.filter() === 'completed'"
+          (click)="setFilter('completed')">
+
+          Completed
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <!-- LOADING -->
+
+    @if (store.loading()) {
+
+      <div class="empty-state">
+
+        <div class="empty-state__icon">
+          ⏳
+        </div>
+
+        <h3>
+          Loading your tasks...
+        </h3>
+
+        <p>
+          Just a moment while we fetch your study plan.
+        </p>
+
+      </div>
+
+    }
+
+
+    <!-- ERROR -->
+
+    @if (store.error()) {
+
+      <div class="empty-state empty-state--error">
+
+        <div class="empty-state__icon">
+          ⚠️
+        </div>
+
+        <h3>
+          Couldn't load your tasks
+        </h3>
+
+        <p>
+          {{ store.error() }}
+        </p>
+
+        <button
+          type="button"
+          (click)="refresh()">
+
+          Try Again
+
+        </button>
+
+      </div>
+
+    }
+
+
+    <!-- EMPTY -->
+
+    @if (
+      !store.loading() &&
+      !store.error() &&
+      store.filteredTasks().length === 0
+    ) {
+
+      <div class="empty-state">
+
+        <div class="empty-state__icon">
+          🎉
+        </div>
+
+        <h3>
+          Nothing here!
+        </h3>
+
+        <p>
+          You don't have any tasks in this category.
+        </p>
+
+        <a
+          routerLink="/add-task"
+          class="add-button">
+
+          Add a Task
+
+        </a>
+
+      </div>
+
+    }
+
+
+    <!-- TASK LIST -->
+
+    @if (
+      !store.loading() &&
+      !store.error() &&
+      store.filteredTasks().length > 0
+    ) {
+
+      <div class="task-list">
+
+        @for (
+          task of store.filteredTasks();
+          track task.id
+        ) {
+
+          <app-task-card
+            [task]="task"
+            (completed)="completeTask($event)">
+          </app-task-card>
+
+        }
+
+      </div>
+
+    }
+
+  </section>
+
+</section>

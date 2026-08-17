@@ -1,0 +1,401 @@
+.tasks-page {
+  padding-bottom: 4rem;
+}
+
+
+/* =========================
+   HEADER
+   ========================= */
+
+.page-header {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: flex-end;
+
+  gap: 2rem;
+
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  display: block;
+
+  font-size: 0.7rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.12em;
+
+  color: #777;
+}
+
+.page-header h1 {
+  margin: 0.5rem 0;
+
+  font-size: 2.5rem;
+
+  letter-spacing: -0.04em;
+}
+
+.page-header p {
+  margin: 0;
+
+  color: #777;
+}
+
+.header-actions {
+  display: flex;
+
+  gap: 0.75rem;
+
+  flex-shrink: 0;
+}
+
+.refresh-button,
+.add-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 0.75rem 1rem;
+
+  border-radius: 6px;
+
+  font-weight: 600;
+
+  text-decoration: none;
+
+  cursor: pointer;
+}
+
+.refresh-button {
+  background: white;
+
+  border: 1px solid #ddd;
+
+  color: #222;
+}
+
+.add-button {
+  background: #222;
+
+  color: white;
+
+  border: none;
+}
+
+
+/* =========================
+   STATISTICS
+   ========================= */
+
+.stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 1rem;
+
+  margin-bottom: 1.5rem;
+}
+
+.stat {
+  display: flex;
+
+  align-items: center;
+
+  gap: 1rem;
+
+  padding: 1.25rem;
+
+  background: white;
+
+  border: 1px solid #e5e5e5;
+
+  border-radius: 10px;
+}
+
+.stat__icon {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 45px;
+  height: 45px;
+
+  flex-shrink: 0;
+
+  border-radius: 9px;
+
+  background: #f0f0f0;
+
+  font-size: 1.2rem;
+}
+
+.stat strong {
+  display: block;
+
+  font-size: 1.4rem;
+}
+
+.stat span {
+  display: block;
+
+  margin-top: 0.2rem;
+
+  color: #777;
+
+  font-size: 0.8rem;
+}
+
+
+/* =========================
+   PROGRESS CARD
+   ========================= */
+
+.progress-card {
+  padding: 1.5rem;
+
+  margin-bottom: 3rem;
+
+  background: #222;
+
+  color: white;
+
+  border-radius: 12px;
+}
+
+.progress-card__header {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: flex-start;
+
+  margin-bottom: 1.25rem;
+}
+
+.progress-card h2 {
+  margin: 0.4rem 0 0;
+
+  font-size: 1.3rem;
+}
+
+.progress-card .eyebrow {
+  color: #aaa;
+}
+
+.progress-card__header > strong {
+  font-size: 2rem;
+}
+
+.progress-bar {
+  height: 9px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background: #444;
+}
+
+.progress-bar__fill {
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: white;
+
+  transition: width 0.3s ease;
+}
+
+.progress-card p {
+  margin: 0.75rem 0 0;
+
+  color: #aaa;
+
+  font-size: 0.85rem;
+}
+
+
+/* =========================
+   TASK SECTION
+   ========================= */
+
+.task-section__header {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: flex-end;
+
+  gap: 1rem;
+
+  margin-bottom: 1.5rem;
+}
+
+.task-section__header h2 {
+  margin: 0;
+
+  font-size: 1.6rem;
+}
+
+.task-section__header p {
+  margin: 0.3rem 0 0;
+
+  color: #777;
+}
+
+
+/* =========================
+   FILTERS
+   ========================= */
+
+.filters {
+  display: flex;
+
+  gap: 0.4rem;
+
+  padding: 0.3rem;
+
+  background: #eee;
+
+  border-radius: 7px;
+}
+
+.filters button {
+  padding: 0.5rem 0.8rem;
+
+  border: none;
+
+  border-radius: 5px;
+
+  background: transparent;
+
+  color: #666;
+
+  font-size: 0.85rem;
+
+  cursor: pointer;
+}
+
+.filters button.active {
+  background: white;
+
+  color: #222;
+
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================
+   EMPTY STATES
+   ========================= */
+
+.empty-state {
+  padding: 4rem 2rem;
+
+  text-align: center;
+
+  background: white;
+
+  border: 1px solid #e5e5e5;
+
+  border-radius: 10px;
+}
+
+.empty-state__icon {
+  font-size: 2.5rem;
+
+  margin-bottom: 1rem;
+}
+
+.empty-state h3 {
+  margin: 0 0 0.5rem;
+}
+
+.empty-state p {
+  margin: 0 0 1.5rem;
+
+  color: #777;
+}
+
+.empty-state--error {
+  color: #b00020;
+}
+
+.empty-state--error p {
+  color: #777;
+}
+
+.empty-state button {
+  padding: 0.7rem 1rem;
+
+  border: none;
+
+  border-radius: 6px;
+
+  background: #222;
+
+  color: white;
+
+  cursor: pointer;
+}
+
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 800px) {
+
+  .page-header {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .stats {
+    grid-template-columns:
+      repeat(2, 1fr);
+  }
+
+  .task-section__header {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+}
+
+
+@media (max-width: 500px) {
+
+  .page-header h1 {
+    font-size: 2rem;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .header-actions {
+    width: 100%;
+  }
+
+  .header-actions > * {
+    flex: 1;
+  }
+
+  .filters {
+    width: 100%;
+  }
+
+  .filters button {
+    flex: 1;
+  }
+
+}

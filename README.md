@@ -1,59 +1,98 @@
-# StudyTracker
+# 📚 Study Tracker
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.20.
+A small Angular application created as a coursework project.
 
-## Development server
+The application demonstrates core Angular concepts including:
 
-To start a local development server, run:
+- Component communication
+- Data binding
+- Directives / Angular control flow
+- Pipes
+- Dependency Injection
+- Services
+- API calling
+- Routing
+- Reactive Forms
+
+## Features
+
+- View study tasks from an external API
+- Mark tasks as completed
+- Add a study task
+- Navigate between application pages
+- Form validation
+- API error handling
+
+## API
+
+The application uses JSONPlaceholder:
+
+https://jsonplaceholder.typicode.com/todos
+
+## Angular Concepts
+
+### Component Communication
+
+`TasksComponent` passes a task to `TaskCardComponent` using `@Input()`.
+
+`TaskCardComponent` sends the completed task ID back using `@Output()`.
+
+### Data Binding
+
+The project demonstrates:
+
+- Interpolation
+- Property binding
+- Event binding
+- Form binding
+
+### Directives / Control Flow
+
+The application uses Angular control flow such as:
+
+- `@if`
+- `@for`
+- `[class...]`
+
+### Pipes
+
+The project uses:
+
+- `titlecase`
+- `date`
+
+### Dependency Injection
+
+Angular's `inject()` function is used to inject:
+
+- `TaskService`
+- `FormBuilder`
+- `Router`
+- `HttpClient`
+
+### Services
+
+`TaskService` is responsible for communicating with the external API.
+
+### API Calling
+
+Tasks are loaded from JSONPlaceholder using Angular `HttpClient`.
+
+### Routing
+
+The application contains:
+
+- `/`
+- `/tasks`
+- `/add-task`
+
+### Reactive Forms
+
+The Add Task page uses Angular Reactive Forms with validation.
+
+## Running the Project
+
+Install dependencies:
 
 ```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+npm install
